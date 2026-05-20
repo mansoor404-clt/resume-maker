@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Templates - ResumAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/templates.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="page-header">
+        <div class="header-content">
+            <h1>Choose Your Perfect Template</h1>
+            <p>AI-recommended templates based on your profile</p>
+        </div>
+    </header>
+
+    <div class="templates-container">
+        <!-- Left Sidebar: Filters -->
+        <aside class="templates-sidebar">
+            <div class="filter-section">
+                <h3>Filters</h3>
+                <button class="reset-filters">Reset</button>
+            </div>
+
+            <div class="filter-group">
+                <h4>Resume Style</h4>
+                <label class="filter-item">
+                    <input type="checkbox" value="modern" class="filter-checkbox">
+                    <span>Modern</span>
+                </label>
+                <label class="filter-item">
+                    <input type="checkbox" value="classic" class="filter-checkbox">
+                    <span>Classic</span>
+                </label>
+                <label class="filter-item">
+                    <input type="checkbox" value="creative" class="filter-checkbox">
+                    <span>Creative</span>
+                </label>
+                <label class="filter-item">
+                    <input type="checkbox" value="minimalist" class="filter-checkbox">
+                    <span>Minimalist</span>
+                </label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Layout</h4>
+                <label class="filter-item">
+                    <input type="checkbox" value="one-column" class="filter-checkbox">
+                    <span>One Column</span>
+                </label>
+                <label class="filter-item">
+                    <input type="checkbox" value="two-column" class="filter-checkbox">
+                    <span>Two Column</span>
+                </label>
+                <label class="filter-item">
+                    <input type="checkbox" value="sidebar" class="filter-checkbox">
+                    <span>Sidebar</span>
+                </label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Industry</h4>
+                <select id="industrySelect" class="filter-select">
+                    <option value="">All Industries</option>
+                    <option value="tech">Technology</option>
+                    <option value="business">Business</option>
+                    <option value="creative">Creative</option>
+                    <option value="finance">Finance</option>
+                    <option value="healthcare">Healthcare</option>
+                    <option value="education">Education</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <h4>Color Scheme</h4>
+                <div class="color-options">
+                    <div class="color-option" data-color="blue" style="background: #2563eb;"></div>
+                    <div class="color-option" data-color="purple" style="background: #7c3aed;"></div>
+                    <div class="color-option" data-color="green" style="background: #059669;"></div>
+                    <div class="color-option" data-color="red" style="background: #dc2626;"></div>
+                    <div class="color-option" data-color="gray" style="background: #374151;"></div>
+                    <div class="color-option" data-color="black" style="background: #000000;"></div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-item checkbox-large">
+                    <input type="checkbox" id="atsFilter" class="filter-checkbox">
+                    <span>ATS-Friendly Only</span>
+                </label>
+            </div>
+        </aside>
+
+        <!-- Main Content: Templates Grid -->
+        <main class="templates-main">
+            <div class="templates-toolbar">
+                <div class="sort-controls">
+                    <label>Sort by:</label>
+                    <select id="sortSelect">
+                        <option value="recommended">Recommended</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="newest">Newest</option>
+                        <option value="ats-score">Best ATS Score</option>
+                    </select>
+                </div>
+                <div class="view-toggle">
+                    <button class="view-btn grid-view active" data-view="grid">
+                        ⊞
+                    </button>
+                    <button class="view-btn list-view" data-view="list">
+                        ≡
+                    </button>
+                </div>
+            </div>
+
+            <div class="templates-grid" id="templatesGrid">
+                <!-- Template Cards will be loaded here -->
+                <div class="template-card glass-effect" data-template-id="1">
+                    <div class="template-preview">
+                        <div class="template-badge recommended">AI Recommended</div>
+                        <div class="template-image modern-template"></div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Professional Modern</h3>
+                        <p class="template-description">Clean and modern design perfect for tech roles</p>
+                        <div class="template-meta">
+                            <span class="meta-item">📊 ATS: 98%</span>
+                            <span class="meta-item">👥 23.5K uses</span>
+                        </div>
+                        <button class="btn-primary btn-full use-template">Use Template</button>
+                    </div>
+                </div>
+
+                <div class="template-card glass-effect" data-template-id="2">
+                    <div class="template-preview">
+                        <div class="template-image classic-template"></div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Executive Classic</h3>
+                        <p class="template-description">Traditional design for corporate positions</p>
+                        <div class="template-meta">
+                            <span class="meta-item">📊 ATS: 96%</span>
+                            <span class="meta-item">👥 18.2K uses</span>
+                        </div>
+                        <button class="btn-primary btn-full use-template">Use Template</button>
+                    </div>
+                </div>
+
+                <div class="template-card glass-effect" data-template-id="3">
+                    <div class="template-preview">
+                        <div class="template-badge trending">Trending</div>
+                        <div class="template-image creative-template"></div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Creative Minimal</h3>
+                        <p class="template-description">Bold and minimal for creative professionals</p>
+                        <div class="template-meta">
+                            <span class="meta-item">📊 ATS: 92%</span>
+                            <span class="meta-item">👥 31.8K uses</span>
+                        </div>
+                        <button class="btn-primary btn-full use-template">Use Template</button>
+                    </div>
+                </div>
+
+                <div class="template-card glass-effect" data-template-id="4">
+                    <div class="template-preview">
+                        <div class="template-image tech-template"></div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Tech Stack</h3>
+                        <p class="template-description">Showcase your tech skills effectively</p>
+                        <div class="template-meta">
+                            <span class="meta-item">📊 ATS: 95%</span>
+                            <span class="meta-item">👥 15.9K uses</span>
+                        </div>
+                        <button class="btn-primary btn-full use-template">Use Template</button>
+                    </div>
+                </div>
+
+                <div class="template-card glass-effect" data-template-id="5">
+                    <div class="template-preview">
+                        <div class="template-image business-template"></div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Business Pro</h3>
+                        <p class="template-description">Professional for business and management roles</p>
+                        <div class="template-meta">
+                            <span class="meta-item">📊 ATS: 97%</span>
+                            <span class="meta-item">👥 12.4K uses</span>
+                        </div>
+                        <button class="btn-primary btn-full use-template">Use Template</button>
+                    </div>
+                </div>
+
+                <div class="template-card glass-effect" data-template-id="6">
+                    <div class="template-preview">
+                        <div class="template-badge trending">New</div>
+                        <div class="template-image gradient-template"></div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Gradient Flow</h3>
+                        <p class="template-description">Modern gradient design for standout resumes</p>
+                        <div class="template-meta">
+                            <span class="meta-item">📊 ATS: 94%</span>
+                            <span class="meta-item">👥 8.1K uses</span>
+                        </div>
+                        <button class="btn-primary btn-full use-template">Use Template</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/templates.js') }}"></script>
+</body>
+</html>

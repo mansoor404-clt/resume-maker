@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Analysis - ResumAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ats.css') }}">
+</head>
+<body>
+    <div class="ats-container">
+        <!-- Header -->
+        <header class="ats-header">
+            <div class="container">
+                <h1>ATS Analysis & Optimization</h1>
+                <p>Improve your resume's Applicant Tracking System compatibility</p>
+            </div>
+        </header>
+
+        <div class="container ats-content">
+            <!-- Main Score Display -->
+            <section class="ats-score-section glass">
+                <div class="score-display">
+                    <div class="score-meter">
+                        <svg viewBox="0 0 200 200" class="circular-progress">
+                            <circle cx="100" cy="100" r="90" class="progress-background"></circle>
+                            <circle cx="100" cy="100" r="90" class="progress-fill" id="scoreCircle"></circle>
+                        </svg>
+                        <div class="score-text">
+                            <span class="score-number" id="atsScore">85</span>
+                            <span class="score-label">ATS Score</span>
+                        </div>
+                    </div>
+
+                    <div class="score-info">
+                        <div class="score-status" id="scoreStatus">Good - Your resume is well-optimized</div>
+                        <div class="score-description">
+                            Your resume has good ATS compatibility. Follow the suggestions below to improve your score.
+                        </div>
+                        <button class="btn btn-primary" id="optimizeBtn">Optimize Now</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analysis Grid -->
+            <div class="ats-grid">
+                <!-- Left Column: Issues & Suggestions -->
+                <section class="ats-issues glass">
+                    <h2>Issues & Suggestions</h2>
+                    
+                    <div class="issues-list" id="issuesList">
+                        <div class="issue-item issue-critical">
+                            <div class="issue-icon">⚠️</div>
+                            <div class="issue-content">
+                                <h4>Missing Keywords</h4>
+                                <p>Add 5-7 industry-specific keywords to improve matching</p>
+                                <div class="missing-keywords">
+                                    <span class="keyword-tag">Machine Learning</span>
+                                    <span class="keyword-tag">Cloud Architecture</span>
+                                    <span class="keyword-tag">DevOps</span>
+                                </div>
+                            </div>
+                            <div class="issue-action">
+                                <button class="btn-small btn-secondary">Add Keywords</button>
+                            </div>
+                        </div>
+
+                        <div class="issue-item issue-warning">
+                            <div class="issue-icon">⚡</div>
+                            <div class="issue-content">
+                                <h4>Weak Action Verbs</h4>
+                                <p>Replace weak verbs with stronger alternatives</p>
+                                <div class="suggestions">
+                                    <p><span class="old">"Worked on"</span> → <span class="new">"Architected"</span></p>
+                                    <p><span class="old">"Helped"</span> → <span class="new">"Led"</span></p>
+                                </div>
+                            </div>
+                            <div class="issue-action">
+                                <button class="btn-small btn-secondary">Apply Suggestions</button>
+                            </div>
+                        </div>
+
+                        <div class="issue-item issue-info">
+                            <div class="issue-icon">💡</div>
+                            <div class="issue-content">
+                                <h4>Formatting Optimization</h4>
+                                <p>Your resume formatting looks good. Keep using consistent dates and spacing.</p>
+                            </div>
+                        </div>
+
+                        <div class="issue-item issue-success">
+                            <div class="issue-icon">✓</div>
+                            <div class="issue-content">
+                                <h4>Good Keyword Density</h4>
+                                <p>Your resume has appropriate keyword distribution for your industry</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right Column: Metrics & Details -->
+                <section class="ats-metrics glass">
+                    <h2>Detailed Metrics</h2>
+
+                    <div class="metric-card">
+                        <h4>Keyword Analysis</h4>
+                        <div class="metric-content">
+                            <div class="metric-row">
+                                <span>Total Keywords Found:</span>
+                                <strong>45</strong>
+                            </div>
+                            <div class="metric-row">
+                                <span>Keywords Per Line:</span>
+                                <strong>3.2</strong>
+                            </div>
+                            <div class="metric-row">
+                                <span>Keyword Density:</span>
+                                <strong>8.3%</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h4>Content Analysis</h4>
+                        <div class="metric-content">
+                            <div class="metric-row">
+                                <span>Total Words:</span>
+                                <strong>542</strong>
+                            </div>
+                            <div class="metric-row">
+                                <span>Estimated Read Time:</span>
+                                <strong>2 min</strong>
+                            </div>
+                            <div class="metric-row">
+                                <span>Action Verbs:</span>
+                                <strong>12</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h4>Formatting Scores</h4>
+                        <div class="metric-content">
+                            <div class="score-row">
+                                <span>Font Consistency</span>
+                                <div class="mini-progress">
+                                    <div class="mini-fill" style="width: 95%"></div>
+                                </div>
+                                <span>95%</span>
+                            </div>
+                            <div class="score-row">
+                                <span>Spacing & Margins</span>
+                                <div class="mini-progress">
+                                    <div class="mini-fill" style="width: 88%"></div>
+                                </div>
+                                <span>88%</span>
+                            </div>
+                            <div class="score-row">
+                                <span>No Images/Graphics</span>
+                                <div class="mini-progress">
+                                    <div class="mini-fill" style="width: 100%"></div>
+                                </div>
+                                <span>100%</span>
+                            </div>
+                            <div class="score-row">
+                                <span>Section Headers</span>
+                                <div class="mini-progress">
+                                    <div class="mini-fill" style="width: 92%"></div>
+                                </div>
+                                <span>92%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h4>Industry Comparison</h4>
+                        <p style="font-size: 0.9em; color: #666; margin: 10px 0;">Your resume vs. top 10% resumes</p>
+                        <div class="metric-content">
+                            <div class="score-row">
+                                <span>Keywords</span>
+                                <div class="mini-progress">
+                                    <div class="mini-fill" style="width: 78%"></div>
+                                </div>
+                                <span>Above Average</span>
+                            </div>
+                            <div class="score-row">
+                                <span>ATS Compatibility</span>
+                                <div class="mini-progress">
+                                    <div class="mini-fill" style="width: 85%"></div>
+                                </div>
+                                <span>Good</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Recommendations Section -->
+            <section class="ats-recommendations glass">
+                <h2>Top Recommendations to Boost Your Score</h2>
+                <div class="recommendations-list">
+                    <div class="recommendation">
+                        <div class="rec-number">1</div>
+                        <div class="rec-content">
+                            <h4>Add Quantified Achievements</h4>
+                            <p>Include specific metrics and numbers in your accomplishments. Change "Improved customer satisfaction" to "Improved customer satisfaction by 25%"</p>
+                            <button class="btn-small btn-outline">Learn More</button>
+                        </div>
+                    </div>
+                    <div class="recommendation">
+                        <div class="rec-number">2</div>
+                        <div class="rec-content">
+                            <h4>Optimize Job Title Matching</h4>
+                            <p>Your current job title matches 3 of 5 related position types. Add relevant synonyms or keywords to improve matching.</p>
+                            <button class="btn-small btn-outline">View Matches</button>
+                        </div>
+                    </div>
+                    <div class="recommendation">
+                        <div class="rec-number">3</div>
+                        <div class="rec-content">
+                            <h4>Improve Bullet Point Structure</h4>
+                            <p>Use consistent formatting for bullet points. ATS systems read best with simple formatting and clear structure.</p>
+                            <button class="btn-small btn-outline">Auto-Format</button>
+                        </div>
+                    </div>
+                    <div class="recommendation">
+                        <div class="rec-number">4</div>
+                        <div class="rec-content">
+                            <h4>Add Certifications</h4>
+                            <p>If you have any relevant certifications, add them to a dedicated section. This can increase your ATS score by 5-10%.</p>
+                            <button class="btn-small btn-outline">Add Section</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <div class="ats-actions">
+                <a href="/builder" class="btn btn-secondary">Back to Builder</a>
+                <button class="btn btn-primary" id="applyAllBtn">Apply All Suggestions</button>
+                <button class="btn btn-outline" id="downloadReportBtn">Download Report</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/ats.js') }}"></script>
+</body>
+</html>

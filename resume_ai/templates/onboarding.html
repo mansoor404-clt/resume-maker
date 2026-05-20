@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Onboarding - ResumAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/onboarding.css') }}">
+</head>
+<body>
+    <div class="onboarding-container">
+        <div class="onboarding-header">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-text"><span id="currentStep">1</span> of 7</span>
+        </div>
+
+        <div class="onboarding-content">
+            <!-- Step 1: Experience Level -->
+            <div class="step-card active" data-step="1">
+                <h2>What's your experience level?</h2>
+                <p>Help us personalize your resume</p>
+                <div class="options-grid">
+                    <div class="option-card" data-value="student">
+                        <div class="option-icon">🎓</div>
+                        <div class="option-label">Student</div>
+                    </div>
+                    <div class="option-card" data-value="entry">
+                        <div class="option-icon">🚀</div>
+                        <div class="option-label">Entry Level</div>
+                    </div>
+                    <div class="option-card" data-value="mid">
+                        <div class="option-icon">📈</div>
+                        <div class="option-label">Mid Level</div>
+                    </div>
+                    <div class="option-card" data-value="senior">
+                        <div class="option-icon">👔</div>
+                        <div class="option-label">Senior Level</div>
+                    </div>
+                    <div class="option-card" data-value="executive">
+                        <div class="option-icon">🎯</div>
+                        <div class="option-label">Executive</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Job Role -->
+            <div class="step-card" data-step="2">
+                <h2>What's your target job role?</h2>
+                <p>This helps us recommend the best templates</p>
+                <div class="role-options">
+                    <input type="text" id="roleSearch" class="role-search" placeholder="Search job roles...">
+                    <div class="roles-list">
+                        <div class="role-item" data-role="software-engineer">Software Engineer</div>
+                        <div class="role-item" data-role="product-manager">Product Manager</div>
+                        <div class="role-item" data-role="data-scientist">Data Scientist</div>
+                        <div class="role-item" data-role="ux-designer">UX Designer</div>
+                        <div class="role-item" data-role="marketing">Marketing Manager</div>
+                        <div class="role-item" data-role="sales">Sales Executive</div>
+                        <div class="role-item" data-role="finance">Finance Analyst</div>
+                        <div class="role-item" data-role="hr">HR Manager</div>
+                        <div class="role-item" data-role="other">Other</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Skills -->
+            <div class="step-card" data-step="3">
+                <h2>What are your top skills?</h2>
+                <p>Select up to 5 skills</p>
+                <div class="skills-input">
+                    <input type="text" id="skillInput" placeholder="Type a skill and press Enter" class="skill-search">
+                    <div class="skills-tags" id="skillsTags"></div>
+                </div>
+                <div class="suggested-skills">
+                    <h4>Popular skills:</h4>
+                    <div class="skills-list">
+                        <span class="skill-badge">Python</span>
+                        <span class="skill-badge">JavaScript</span>
+                        <span class="skill-badge">React</span>
+                        <span class="skill-badge">Data Analysis</span>
+                        <span class="skill-badge">Project Management</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Education -->
+            <div class="step-card" data-step="4">
+                <h2>What's your education level?</h2>
+                <p>Help us understand your background</p>
+                <div class="options-grid">
+                    <div class="option-card" data-value="high-school">
+                        <div class="option-icon">📚</div>
+                        <div class="option-label">High School</div>
+                    </div>
+                    <div class="option-card" data-value="bachelors">
+                        <div class="option-icon">🎓</div>
+                        <div class="option-label">Bachelor's Degree</div>
+                    </div>
+                    <div class="option-card" data-value="masters">
+                        <div class="option-icon">🏆</div>
+                        <div class="option-label">Master's Degree</div>
+                    </div>
+                    <div class="option-card" data-value="phd">
+                        <div class="option-icon">📖</div>
+                        <div class="option-label">PhD</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5: Resume Style -->
+            <div class="step-card" data-step="5">
+                <h2>What resume style do you prefer?</h2>
+                <p>Choose your preferred design aesthetic</p>
+                <div class="style-options">
+                    <div class="style-card" data-style="modern">
+                        <div class="style-preview modern-preview"></div>
+                        <span>Modern</span>
+                    </div>
+                    <div class="style-card" data-style="classic">
+                        <div class="style-preview classic-preview"></div>
+                        <span>Classic</span>
+                    </div>
+                    <div class="style-card" data-style="creative">
+                        <div class="style-preview creative-preview"></div>
+                        <span>Creative</span>
+                    </div>
+                    <div class="style-card" data-style="minimalist">
+                        <div class="style-preview minimalist-preview"></div>
+                        <span>Minimalist</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 6: ATS Priority -->
+            <div class="step-card" data-step="6">
+                <h2>How important is ATS optimization?</h2>
+                <p>We'll tailor suggestions based on your priority</p>
+                <div class="options-grid">
+                    <div class="option-card" data-value="high">
+                        <div class="option-icon">🎯</div>
+                        <div class="option-label">Very Important</div>
+                    </div>
+                    <div class="option-card" data-value="medium">
+                        <div class="option-icon">⚖️</div>
+                        <div class="option-label">Balanced</div>
+                    </div>
+                    <div class="option-card" data-value="low">
+                        <div class="option-icon">✨</div>
+                        <div class="option-label">Design First</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 7: Upload Resume -->
+            <div class="step-card" data-step="7">
+                <h2>Do you have an existing resume?</h2>
+                <p>Upload it to extract content and get started faster (optional)</p>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📄</div>
+                    <h3>Drag & drop your resume here</h3>
+                    <p>or click to browse (PDF, Image, or DOCX)</p>
+                    <input type="file" id="resumeFile" accept=".pdf,.jpg,.png,.docx" style="display: none;">
+                </div>
+                <div id="uploadProgress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <p>Processing your resume...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="onboarding-footer">
+            <button id="prevBtn" class="btn-secondary">Back</button>
+            <button id="nextBtn" class="btn-primary">Next</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/onboarding.js') }}"></script>
+</body>
+</html>

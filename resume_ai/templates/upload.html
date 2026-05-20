@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCR Resume Upload - ResumAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/upload.css') }}">
+</head>
+<body>
+    <div class="upload-container">
+        <!-- Header -->
+        <header class="upload-header">
+            <div class="container">
+                <h1>Upload & Scan Your Resume</h1>
+                <p>Upload an existing resume to automatically extract content using AI OCR</p>
+            </div>
+        </header>
+
+        <div class="container upload-content">
+            <!-- Upload Section -->
+            <section class="upload-section glass">
+                <h2>Step 1: Upload Your Resume</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                            <rect x="8" y="12" width="48" height="40" rx="2" fill="none" stroke="#6366f1" stroke-width="2"/>
+                            <path d="M32 28V44M28 32L32 28L36 32" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Drag & drop your resume here</h3>
+                    <p>or <button class="link-btn" id="browseBtn">click to browse</button></p>
+                    <p class="upload-formats">Supports: PDF, PNG, JPG, DOCX (max 10MB)</p>
+                    <input type="file" id="resumeFile" accept=".pdf,.png,.jpg,.jpeg,.docx" style="display: none;">
+                </div>
+
+                <!-- Processing State -->
+                <div id="processingState" style="display: none;">
+                    <div class="processing-animation">
+                        <div class="spinner"></div>
+                    </div>
+                    <h3>Processing Your Resume</h3>
+                    <p>Using advanced OCR technology to extract information...</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="processingProgress"></div>
+                    </div>
+                </div>
+
+                <!-- Upload Success -->
+                <div id="uploadSuccess" style="display: none;">
+                    <div class="success-icon">✓</div>
+                    <h3>Resume Uploaded Successfully!</h3>
+                    <p>We've extracted the information from your resume.</p>
+                    <div class="extracted-preview">
+                        <h4>Extracted Information:</h4>
+                        <div id="extractedInfo"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Review & Edit Section -->
+            <section id="reviewSection" class="review-section glass" style="display: none;">
+                <h2>Step 2: Review & Edit Extracted Information</h2>
+                
+                <div class="review-tabs">
+                    <button class="review-tab active" data-tab="personal">Personal Info</button>
+                    <button class="review-tab" data-tab="summary">Summary</button>
+                    <button class="review-tab" data-tab="experience">Experience</button>
+                    <button class="review-tab" data-tab="education">Education</button>
+                    <button class="review-tab" data-tab="skills">Skills</button>
+                </div>
+
+                <div class="review-content">
+                    <!-- Personal Info Tab -->
+                    <div class="review-tab-content active" data-tab="personal">
+                        <form class="review-form">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" class="form-input" id="reviewName" placeholder="Full Name">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" class="form-input" id="reviewEmail" placeholder="email@example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone</label>
+                                    <input type="tel" class="form-input" id="reviewPhone" placeholder="+1 (555) 123-4567">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    <input type="text" class="form-input" id="reviewLocation" placeholder="City, State">
+                                </div>
+                                <div class="form-group">
+                                    <label>Website</label>
+                                    <input type="url" class="form-input" id="reviewWebsite" placeholder="https://yourwebsite.com">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Summary Tab -->
+                    <div class="review-tab-content" data-tab="summary">
+                        <div class="form-group">
+                            <label>Professional Summary</label>
+                            <textarea class="form-textarea" id="reviewSummary" placeholder="Professional summary..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Experience Tab -->
+                    <div class="review-tab-content" data-tab="experience">
+                        <div id="reviewExperience"></div>
+                        <button type="button" class="btn btn-outline" id="addExperienceReview">+ Add Experience</button>
+                    </div>
+
+                    <!-- Education Tab -->
+                    <div class="review-tab-content" data-tab="education">
+                        <div id="reviewEducation"></div>
+                        <button type="button" class="btn btn-outline" id="addEducationReview">+ Add Education</button>
+                    </div>
+
+                    <!-- Skills Tab -->
+                    <div class="review-tab-content" data-tab="skills">
+                        <div class="skills-input-group">
+                            <input type="text" class="form-input" id="skillInputReview" placeholder="Add a skill and press Enter">
+                        </div>
+                        <div class="skills-tags" id="skillsReview"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Confidence Scores -->
+            <section id="confidenceSection" class="confidence-section glass" style="display: none;">
+                <h2>Extraction Confidence</h2>
+                <div class="confidence-items">
+                    <div class="confidence-item">
+                        <span>Personal Information</span>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width: 95%"></div>
+                        </div>
+                        <span class="confidence-percent">95%</span>
+                    </div>
+                    <div class="confidence-item">
+                        <span>Work Experience</span>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width: 87%"></div>
+                        </div>
+                        <span class="confidence-percent">87%</span>
+                    </div>
+                    <div class="confidence-item">
+                        <span>Education</span>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width: 92%"></div>
+                        </div>
+                        <span class="confidence-percent">92%</span>
+                    </div>
+                    <div class="confidence-item">
+                        <span>Skills</span>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width: 78%"></div>
+                        </div>
+                        <span class="confidence-percent">78%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <div class="upload-actions">
+                <button class="btn btn-secondary" id="uploadAgainBtn">Upload Another Resume</button>
+                <button class="btn btn-outline" id="cancelBtn">Cancel</button>
+                <button class="btn btn-primary" id="proceedBtn" style="display: none;">Proceed to Builder</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+</body>
+</html>

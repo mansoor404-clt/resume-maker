@@ -1,0 +1,390 @@
+/* ========================================
+   ONBOARDING STYLES
+   ======================================== */
+
+.onboarding-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.onboarding-header {
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    width: 100%;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 10px;
+    width: 14%;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    display: block;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+}
+
+.onboarding-content {
+    flex: 1;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.step-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 100%;
+    max-width: 600px;
+    transition: all 0.3s ease;
+}
+
+.step-card.active {
+    opacity: 1;
+    pointer-events: auto;
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: translate(0) scale(1);
+}
+
+.step-card h2 {
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.step-card p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+/* Options Grid */
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.option-card {
+    padding: 1.5rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    text-align: center;
+    transition: var(--transition);
+    background: white;
+}
+
+.option-card:hover {
+    border-color: var(--primary);
+    background: rgba(99, 102, 241, 0.05);
+    transform: translateY(-2px);
+}
+
+.option-card.active {
+    border-color: var(--primary);
+    background: rgba(99, 102, 241, 0.1);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.option-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.option-label {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Role Search */
+.role-search {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.role-search:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.roles-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.role-item {
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    text-align: left;
+    transition: var(--transition);
+    background: white;
+}
+
+.role-item:hover,
+.role-item.active {
+    border-color: var(--primary);
+    background: rgba(99, 102, 241, 0.05);
+}
+
+/* Skills Input */
+.skills-input {
+    margin-bottom: 1.5rem;
+}
+
+.skill-search {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.skill-search:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.skills-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.skill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 8px 16px;
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--primary);
+    border-radius: 20px;
+    font-weight: 600;
+    border: 2px solid var(--primary);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.skill-badge:hover {
+    background: rgba(99, 102, 241, 0.2);
+}
+
+.skill-badge.selected {
+    background: var(--primary);
+    color: white;
+}
+
+.suggested-skills {
+    margin-top: 1.5rem;
+}
+
+.suggested-skills h4 {
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* Style Options */
+.style-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.style-card {
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.style-preview {
+    width: 100%;
+    height: 120px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 0.75rem;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.style-card:hover .style-preview {
+    border-color: var(--primary);
+    background: rgba(99, 102, 241, 0.05);
+}
+
+.style-card.active .style-preview {
+    border-color: var(--primary);
+    background: rgba(99, 102, 241, 0.15);
+}
+
+.modern-preview { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+.classic-preview { background: linear-gradient(135deg, #6c757d 0%, #495057 100%); }
+.creative-preview { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+.minimalist-preview { background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%); border: 2px solid #ccc !important; }
+
+.style-card span {
+    display: block;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Upload Area */
+.upload-area {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    background: rgba(99, 102, 241, 0.02);
+}
+
+.upload-area:hover {
+    border-color: var(--primary);
+    background: rgba(99, 102, 241, 0.05);
+}
+
+.upload-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.upload-area h3 {
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.upload-area p {
+    margin-bottom: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.upload-formats {
+    font-size: 0.85rem;
+    color: #9ca3af;
+    margin-top: 0.75rem !important;
+}
+
+.link-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    text-decoration: underline;
+    font-weight: 600;
+    padding: 0;
+}
+
+.link-btn:hover {
+    color: var(--primary-dark);
+}
+
+/* Progress */
+#uploadProgress {
+    text-align: center;
+}
+
+#uploadProgress .progress-bar {
+    margin: 1rem 0;
+}
+
+/* Footer */
+.onboarding-footer {
+    max-width: 600px;
+    margin: 2rem auto 0;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+}
+
+.onboarding-footer .btn {
+    flex: 1;
+    padding: 12px 24px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .step-card {
+        padding: 1.5rem;
+    }
+    
+    .options-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .roles-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .style-options {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .onboarding-container {
+        padding: 10px;
+    }
+    
+    .step-card {
+        padding: 1rem;
+    }
+    
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .style-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .onboarding-footer {
+        flex-direction: column;
+    }
+}

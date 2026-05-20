@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder - ResumAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/builder.css') }}">
+</head>
+<body>
+    <div class="builder-layout">
+        <!-- Header -->
+        <header class="builder-header">
+            <div class="header-left">
+                <a href="/dashboard" class="back-link">← Back</a>
+                <h1 id="resumeTitle">My Resume</h1>
+            </div>
+            <div class="header-actions">
+                <div class="auto-save-status">
+                    <span id="saveStatus">Saved</span>
+                </div>
+                <button class="btn btn-secondary" id="previewBtn">Preview</button>
+                <button class="btn btn-primary" id="downloadBtn">Download PDF</button>
+            </div>
+        </header>
+
+        <div class="builder-container">
+            <!-- Left Sidebar: Navigation & Completeness -->
+            <aside class="builder-sidebar">
+                <div class="completeness-section">
+                    <h3>Profile Completeness</h3>
+                    <div class="completeness-bar">
+                        <div class="completeness-fill" id="completeFill"></div>
+                    </div>
+                    <p><span id="completePercent">0</span>% Complete</p>
+                </div>
+
+                <nav class="builder-nav">
+                    <a href="#personal" class="nav-item active" data-section="personal">
+                        <span class="nav-icon">👤</span>
+                        <span class="nav-label">Personal Info</span>
+                        <span class="nav-check">✓</span>
+                    </a>
+                    <a href="#summary" class="nav-item" data-section="summary">
+                        <span class="nav-icon">📝</span>
+                        <span class="nav-label">Professional Summary</span>
+                        <span class="nav-check">✓</span>
+                    </a>
+                    <a href="#experience" class="nav-item" data-section="experience">
+                        <span class="nav-icon">💼</span>
+                        <span class="nav-label">Experience</span>
+                        <span class="nav-check">✓</span>
+                    </a>
+                    <a href="#education" class="nav-item" data-section="education">
+                        <span class="nav-icon">🎓</span>
+                        <span class="nav-label">Education</span>
+                        <span class="nav-check">✓</span>
+                    </a>
+                    <a href="#skills" class="nav-item" data-section="skills">
+                        <span class="nav-icon">⚡</span>
+                        <span class="nav-label">Skills</span>
+                        <span class="nav-check">✓</span>
+                    </a>
+                    <a href="#projects" class="nav-item" data-section="projects">
+                        <span class="nav-icon">🚀</span>
+                        <span class="nav-label">Projects</span>
+                        <span class="nav-check">✓</span>
+                    </a>
+                </nav>
+
+                <div class="ai-suggestions-box">
+                    <h4>💡 AI Suggestions</h4>
+                    <div id="aiSuggestions">
+                        <p class="placeholder">Complete sections to get suggestions</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center: Form Editor -->
+            <main class="builder-editor">
+                <!-- Personal Info Section -->
+                <section id="personal" class="editor-section active">
+                    <h2>Personal Information</h2>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" class="form-input" placeholder="John Doe" id="fullName">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" class="form-input" placeholder="john@example.com" id="email">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" class="form-input" placeholder="+1 (555) 123-4567" id="phone">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" class="form-input" placeholder="New York, NY" id="location">
+                        </div>
+                        <div class="form-group">
+                            <label>Website/Portfolio</label>
+                            <input type="url" class="form-input" placeholder="https://yourportfolio.com" id="website">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Professional Summary Section -->
+                <section id="summary" class="editor-section">
+                    <h2>Professional Summary</h2>
+                    <div class="form-group">
+                        <label>Summary (2-3 sentences)</label>
+                        <textarea class="form-textarea" placeholder="Brief overview of your professional background..." id="summary"></textarea>
+                        <div class="char-count"><span id="summaryCount">0</span>/200</div>
+                    </div>
+                </section>
+
+                <!-- Experience Section -->
+                <section id="experience" class="editor-section">
+                    <h2>Work Experience</h2>
+                    <div id="experienceList"></div>
+                    <button class="btn btn-outline" id="addExperienceBtn">+ Add Experience</button>
+                </section>
+
+                <!-- Education Section -->
+                <section id="education" class="editor-section">
+                    <h2>Education</h2>
+                    <div id="educationList"></div>
+                    <button class="btn btn-outline" id="addEducationBtn">+ Add Education</button>
+                </section>
+
+                <!-- Skills Section -->
+                <section id="skills" class="editor-section">
+                    <h2>Skills</h2>
+                    <div class="skills-input-group">
+                        <input type="text" class="form-input" id="skillInput" placeholder="Add a skill and press Enter">
+                    </div>
+                    <div class="skills-tags" id="skillsList"></div>
+                </section>
+
+                <!-- Projects Section -->
+                <section id="projects" class="editor-section">
+                    <h2>Projects</h2>
+                    <div id="projectsList"></div>
+                    <button class="btn btn-outline" id="addProjectBtn">+ Add Project</button>
+                </section>
+            </main>
+
+            <!-- Right: Live Preview -->
+            <aside class="builder-preview">
+                <div class="preview-header">
+                    <h3>Live Preview</h3>
+                    <div class="preview-controls">
+                        <select id="templateSelect" class="template-select">
+                            <option value="modern">Modern</option>
+                            <option value="classic">Classic</option>
+                            <option value="minimal">Minimal</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="resume-preview" id="resumePreview">
+                    <div class="preview-content">
+                        <div class="preview-name" id="previewName">Your Name</div>
+                        <div class="preview-contact" id="previewContact">Email • Phone • Location</div>
+                        
+                        <div class="preview-section">
+                            <div class="preview-section-title">PROFESSIONAL SUMMARY</div>
+                            <div class="preview-summary" id="previewSummary">Your summary will appear here</div>
+                        </div>
+
+                        <div class="preview-section">
+                            <div class="preview-section-title">EXPERIENCE</div>
+                            <div id="previewExperience"></div>
+                        </div>
+
+                        <div class="preview-section">
+                            <div class="preview-section-title">EDUCATION</div>
+                            <div id="previewEducation"></div>
+                        </div>
+
+                        <div class="preview-section">
+                            <div class="preview-section-title">SKILLS</div>
+                            <div id="previewSkills"></div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/builder.js') }}"></script>
+</body>
+</html>
